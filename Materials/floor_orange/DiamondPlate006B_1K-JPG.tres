@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dfwpkfuxx1y2g"]
+
+[ext_resource type="Texture2D" uid="uid://da571lfkugrdk" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://c25jqjfdg03bn" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://ekvydcv7ewxi" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://d28otgwbnm5re" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_Metalness.jpg" id="Metalness"]
+[ext_resource type="Texture2D" uid="uid://j2tronj72k3m" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://cjaoccw3ikn1t" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+albedo_texture = ExtResource("Color")
+metallic = 1.0
+metallic_texture = ExtResource("Metalness")
+metallic_texture_channel = 4
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")
+uv1_scale = Vector3(5, 5, 5)
