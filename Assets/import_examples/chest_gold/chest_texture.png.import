@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsblltiogcppu"
-path.s3tc="res://.godot/imported/DiamondPlate005B_1K-JPG_Color.jpg-100c7fd1623b2f58089646fda052a262.s3tc.ctex"
+uid="uid://cvociikix11rb"
+path.s3tc="res://.godot/imported/chest_texture.png-14461d92bb522ab3bfb6622fc0066083.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Material/DiamondPlate005B_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/DiamondPlate005B_1K-JPG_Color.jpg-100c7fd1623b2f58089646fda052a262.s3tc.ctex"]
+source_file="res://Assets/import_examples/chest_gold/chest_texture.png"
+dest_files=["res://.godot/imported/chest_texture.png-14461d92bb522ab3bfb6622fc0066083.s3tc.ctex"]
 
 [params]
 

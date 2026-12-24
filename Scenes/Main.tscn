@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cr36dj5v656ss"]
 
-[ext_resource type="Script" uid="uid://dr41ohjh0pv06" path="res://Scenes/player.gd" id="1_r150o"]
+[ext_resource type="Script" uid="uid://dr41ohjh0pv06" path="res://Scripts/player.gd" id="1_r150o"]
 [ext_resource type="Texture2D" uid="uid://bbdds1uiqkk3s" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_Color.jpg" id="2_0sclb"]
 [ext_resource type="Material" uid="uid://db08xcmumwjub" path="res://Materials/floor_blue/DiamondPlate005B_1K-JPG.tres" id="3_kln2b"]
 [ext_resource type="Texture2D" uid="uid://boa22xhiny7hg" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_AmbientOcclusion.jpg" id="3_sxkr1"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://dqpr50pa2k408" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_NormalGL.jpg" id="6_jyqft"]
 [ext_resource type="Texture2D" uid="uid://da3im01mduu7j" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_Roughness.jpg" id="7_3tgeq"]
 [ext_resource type="Material" uid="uid://dfwpkfuxx1y2g" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG.tres" id="9_vy5pj"]
+[ext_resource type="Texture2D" uid="uid://bmulm58ahi0pg" path="res://Materials/sprint.png" id="10_bmxlf"]
+[ext_resource type="PackedScene" uid="uid://dnemc0p5217t4" path="res://Scenes/gold_chest.tscn" id="11_4kpch"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_idj7w"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -55,6 +57,20 @@ material = SubResource("StandardMaterial3D_pbw6q")
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vy5pj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bmxlf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmxlf"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.73333335)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy5pj"]
+bg_color = Color(0, 0.78158236, 0.92363334, 0.7019608)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Node3D" type="Node3D" unique_id=679882548]
 
@@ -132,3 +148,49 @@ shape = SubResource("CylinderShape3D_vy5pj")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/StaticBody3D5" unique_id=683258280]
 material_override = ExtResource("9_vy5pj")
 mesh = SubResource("CylinderMesh_bmxlf")
+
+[node name="GoldChest" parent="." unique_id=316670207 instance=ExtResource("11_4kpch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1073115, 0.50000024, -4.685986)
+
+[node name="GoldChest2" parent="." unique_id=193213309 instance=ExtResource("11_4kpch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15089893, 0.5000002, -10.615032)
+
+[node name="GoldChest3" parent="." unique_id=393849929 instance=ExtResource("11_4kpch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.449606, 4.0147047, -4.7130184)
+
+[node name="StaminaBar" type="ProgressBar" parent="." unique_id=1201786842]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -152.0
+offset_right = 48.0
+offset_bottom = -32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bmxlf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vy5pj")
+value = 40.0
+fill_mode = 3
+show_percentage = false
+
+[node name="TextureRect2" type="TextureRect" parent="StaminaBar" unique_id=594709244]
+modulate = Color(0, 0, 0, 0.5647059)
+layout_mode = 0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = -8.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0.975, 1.45)
+texture = ExtResource("10_bmxlf")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="StaminaBar" unique_id=210992593]
+modulate = Color(0.0653737, 0.7931468, 0.92924803, 1)
+layout_mode = 0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = -8.0
+texture = ExtResource("10_bmxlf")
+expand_mode = 1
+
+[editable path="GoldChest"]
+[editable path="GoldChest/chest_gold2"]
