@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var min_pitch_deg := -89.0
 @export var max_pitch_deg := 89.0
 
+@export var camera_fov: float = 80.0
 
 # private variables
 var speed
@@ -28,19 +29,13 @@ const mouse_sensitivity_multiplier = 0.001
 # References
 @onready var head: Node3D = $Head
 @onready var progress_bar: ProgressBar = $"../StaminaBar"
+@onready var camera: Camera3D = $"Head/Camera3D"
 
 func _ready() -> void:
 	progress_bar.value = stamina
 	speed = walk_speed
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-# Mouse Cursor
-#func _input(event: InputEvent) -> void:
-#	if event.is_action_pressed("ui_cancel"): # "ui_cancel" is mapped to Escape by default
-#		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-#			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-#		else:
-#			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 # Looking
 func _unhandled_input(event: InputEvent) -> void:
@@ -76,10 +71,13 @@ func _physics_process(delta: float) -> void:
 		stamina = clamp((stamina - stamina_change_speed * delta) / max_stamina * 100.0, 0, 100.0)
 		if stamina >= 1:
 			speed = sprint_speed
+			camera.fov = camera_fov + 5
 		else:
 			speed = walk_speed
+			camera.fov = camera_fov
 	else :
 		speed = walk_speed
+		camera.fov = camera_fov
 		stamina = clamp((stamina + stamina_change_speed * delta) / max_stamina * 100.0, 0, 100.0)
 	
 	progress_bar.value = stamina

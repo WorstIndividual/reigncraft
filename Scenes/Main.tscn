@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cr36dj5v656ss"]
 
-[ext_resource type="Script" uid="uid://dr41ohjh0pv06" path="res://Scripts/player.gd" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://b5i85527ajt8d" path="res://Scenes/player.tscn" id="1_grg3l"]
 [ext_resource type="Texture2D" uid="uid://bbdds1uiqkk3s" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_Color.jpg" id="2_0sclb"]
 [ext_resource type="Material" uid="uid://db08xcmumwjub" path="res://Materials/floor_blue/DiamondPlate005B_1K-JPG.tres" id="3_kln2b"]
 [ext_resource type="Texture2D" uid="uid://boa22xhiny7hg" path="res://Materials/floor_white/DiamondPlate007B_1K-JPG_AmbientOcclusion.jpg" id="3_sxkr1"]
@@ -24,10 +24,6 @@ sky_material = SubResource("ProceduralSkyMaterial_idj7w")
 background_mode = 2
 sky = SubResource("Sky_kln2b")
 glow_enabled = true
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_c1w88"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r150o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v1gob"]
 
@@ -82,21 +78,8 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=711431160]
 environment = SubResource("Environment_rgh2o")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=21584675]
+[node name="Player" parent="." unique_id=500140892 instance=ExtResource("1_grg3l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7168763, 0)
-script = ExtResource("1_r150o")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=2121282833]
-mesh = SubResource("CapsuleMesh_c1w88")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1529475352]
-shape = SubResource("CapsuleShape3D_r150o")
-
-[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=1866197410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.25)
-
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=20934430]
-fov = 80.0
 
 [node name="Node3D" type="Node3D" parent="." unique_id=738591199]
 
