@@ -11,7 +11,7 @@
 [ext_resource type="Material" uid="uid://dfwpkfuxx1y2g" path="res://Materials/floor_orange/DiamondPlate006B_1K-JPG.tres" id="9_vy5pj"]
 [ext_resource type="Texture2D" uid="uid://bmulm58ahi0pg" path="res://Materials/sprint.png" id="10_bmxlf"]
 [ext_resource type="PackedScene" uid="uid://dnemc0p5217t4" path="res://Scenes/gold_chest.tscn" id="11_4kpch"]
-[ext_resource type="Script" uid="uid://bhhl5p6yv1qj2" path="res://Scripts/game_manager.gd" id="12_grg3l"]
+[ext_resource type="PackedScene" uid="uid://cqi0qkof2pny2" path="res://Scenes/pause_menu.tscn" id="13_frkhe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_idj7w"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -194,52 +194,8 @@ texture = ExtResource("10_bmxlf")
 expand_mode = 1
 
 [node name="GameManager" type="Node3D" parent="." unique_id=1742555120]
-script = ExtResource("12_grg3l")
 
-[node name="Control" type="Control" parent="GameManager" unique_id=1634208198]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="GameManager/Control" unique_id=2046161455]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.503
-anchor_top = 0.5
-anchor_right = 0.503
-anchor_bottom = 0.5
-offset_left = 435.88
-offset_top = 156.0
-offset_right = 683.88
-offset_bottom = 236.0
-text = "Resume"
-
-[node name="Button2" type="Button" parent="GameManager/Control" unique_id=607792769]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.503
-anchor_top = 0.5
-anchor_right = 0.503
-anchor_bottom = 0.5
-offset_left = 435.88
-offset_top = 260.0
-offset_right = 683.88
-offset_bottom = 340.0
-text = "Settings"
-
-[node name="Button3" type="Button" parent="GameManager/Control" unique_id=1277298576]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.503
-anchor_top = 0.5
-anchor_right = 0.503
-anchor_bottom = 0.5
-offset_left = 435.88
-offset_top = 356.0
-offset_right = 683.88
-offset_bottom = 436.0
-text = "Exit"
+[node name="PauseMenu" parent="GameManager" unique_id=343372775 instance=ExtResource("13_frkhe")]
 
 [editable path="GoldChest"]
 [editable path="GoldChest/chest_gold2"]
