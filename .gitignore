@@ -7,4 +7,4 @@
 .gitattributes
 .editorconfig
 .import
-Scripts/.uid
+.gd.uid
